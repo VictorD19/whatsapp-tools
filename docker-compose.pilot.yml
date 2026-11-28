@@ -1,0 +1,45 @@
+services:
+  api:
+    environment:
+      CRM_PILOT_ENABLED: ${CRM_PILOT_ENABLED:-false}
+      CRM_PILOT_TENANT: ${CRM_PILOT_TENANT:-}
+      CRM_PILOT_USERS: ${CRM_PILOT_USERS:-}
+      CRM_PILOT_SECRET: ${CRM_PILOT_SECRET:-}
+      CRM_PILOT_INTERNAL_ORIGIN: http://campaigns-lab:4310
+    networks:
+      - wt-network
+      - campaigns-pilot
+
+  campaigns-lab:
+    image: ${CRM_PILOT_IMAGE:?Defina a imagem do Lab no arquivo de configuração}
+    restart: unless-stopped
+    init: true
+    mem_limit: 192m
+    cpus: 0.25
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      HOST: 0.0.0.0
+      PORT: '4310'
+      DATA_FILE: /app/data/lab.json
+      CRM_PILOT_ENABLED: 'true'
+      CRM_PILOT_TENANT: ${CRM_PILOT_TENANT:?Defina a empresa de teste}
+      CRM_PILOT_USERS: ${CRM_PILOT_USERS:?Defina os IDs dos usuários de teste}
+      CRM_PILOT_SECRET: ${CRM_PILOT_SECRET:?Defina o segredo interno}
+      META_MODE: mock
+      META_ALLOWED: 'false'
+    volumes:
+      - campaigns_pilot_data:/app/data
+    networks:
+      - campaigns-pilot
+    healthcheck:
+      test: [CMD, node, -e, 'fetch("http://127.0.0.1:4310/health").then(async r => { if (!r.ok || (await r.json()).mode !== "mock") process.exitCode = 1 }).catch(() => { process.exitCode = 1 })']
+      interval: 15s
+      timeout: 4s
+
+networks:
+  campaigns-pilot:
+    internal: true
+
+volumes:
+  campaigns_pilot_data:

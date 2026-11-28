@@ -27,6 +27,7 @@ import { HealthModule } from './modules/health/health.module'
 import { InactivityScannerModule } from './modules/inactivity-scanner/inactivity-scanner.module'
 import { ApiLogsModule } from './modules/api-logs/api-logs.module'
 import { CampaignsModule } from './modules/campaigns/campaigns.module'
+import { CampaignsPilotModule } from './modules/campaigns-pilot/campaigns-pilot.module'
 // import { CrmModule } from './modules/crm/crm.module'
 
 @Module({
@@ -57,6 +58,7 @@ import { CampaignsModule } from './modules/campaigns/campaigns.module'
     InactivityScannerModule,
     ApiLogsModule,
     CampaignsModule,
+    CampaignsPilotModule,
     // CrmModule,
   ],
 })

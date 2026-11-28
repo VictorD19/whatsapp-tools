@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ZapChat · Campaigns Lab</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <main id="login" class="login-shell">
+    <section class="login-brand"><div class="brand"><span class="brand-mark">▰</span><span>ZapChat</span></div><div><p class="eyebrow">Campaigns Lab · ambiente local</p><h1>Campanhas oficiais.<br><em>Sem improviso.</em></h1><p>Planeje, estime e simule operações via WhatsApp Cloud API — com consentimento, orçamento e rastreabilidade desde o primeiro envio.</p></div><div class="trust-row"><span>API oficial Meta</span><span>Dados fictícios</span><span>Envio real bloqueado</span></div></section>
+    <section class="login-card"><div><span class="status-pill"><i></i> Laboratório seguro</span><h2>Bem-vindo de volta</h2><p>Entre com a conta local criada na inicialização.</p></div><form id="login-form"><label>E-mail<input id="login-email" type="email" value="admin@zapchat.local" autocomplete="username" required></label><label>Senha<input id="login-password" type="password" autocomplete="current-password" required placeholder="Senha local"></label><button class="primary" type="submit">Entrar no laboratório <span>→</span></button><p id="login-error" class="form-error" role="alert"></p></form><div class="login-foot">A sessão expira em 8 horas. Nenhuma credencial Meta é necessária no modo simulado.</div></section>
+  </main>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">▰</span><span>ZapChat</span><b>LAB</b></div>
+      <nav id="nav">
+        <p>OPERAÇÃO</p>
+        <button data-view="overview" class="active"><span>⌁</span> Visão geral</button>
+        <button data-view="campaigns"><span>↗</span> Campanhas</button>
+        <button data-view="templates"><span>◇</span> Templates</button>
+        <p>AUDIÊNCIA</p>
+        <button data-view="contacts"><span>◉</span> Contatos</button>
+        <button data-view="lists"><span>≡</span> Listas e tags</button>
+        <p>INTELIGÊNCIA</p>
+        <button data-view="reports"><span>⌇</span> Relatórios</button>
+        <button data-view="settings"><span>⚙</span> Integração Meta</button>
+      </nav>
+      <div class="sidebar-foot"><div class="shield">✓</div><div><strong>Modo simulado</strong><small>Meta Cloud API isolada</small></div></div>
+    </aside>
+    <div class="workspace">
+      <header><button id="mobile-menu" aria-label="Abrir menu">☰</button><div class="company-switch"><span id="company-avatar">Z</span><div><small>EMPRESA ATIVA</small><strong id="company-name">ZapChat Demo</strong></div><b>⌄</b></div><div class="header-actions"><span class="live-badge"><i></i> Fila ativa</span><button class="icon-button" aria-label="Notificações">◔</button><div class="user"><div><strong id="user-name">Administrador</strong><small id="user-role">owner</small></div><span>AD</span></div><button id="logout" class="icon-button" title="Sair">↪</button></div></header>
+      <section id="view" class="view" aria-live="polite"></section>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="modal"><button class="modal-close" aria-label="Fechar">×</button><div id="modal-content"></div></dialog>
+  <script type="module" src="/app.js"></script>
+</body></html>

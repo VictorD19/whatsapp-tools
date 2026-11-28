@@ -1,0 +1,15 @@
+{
+  "name": "zapchat-campaigns-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Laboratório local de campanhas via WhatsApp Cloud API oficial",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check src/server.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=20" },
+  "license": "UNLICENSED"
+}

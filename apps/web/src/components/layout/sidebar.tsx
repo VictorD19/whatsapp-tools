@@ -30,6 +30,7 @@ import { cn } from '@/lib/utils'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useAuthStore } from '@/stores/auth.store'
 import { PlanUsageInline } from './plan-usage'
+import { useCampaignsPilotAccess } from '@/hooks/use-campaigns-pilot-access'
 
 interface NavItem {
   icon: React.ElementType
@@ -44,7 +45,7 @@ interface NavGroup {
   items: NavItem[]
 }
 
-function useNavGroups(role: string, isSuperAdmin: boolean): NavGroup[] {
+function useNavGroups(role: string, isSuperAdmin: boolean, campaignsPilot: boolean): NavGroup[] {
   const tNav = useTranslations('nav')
 
   const groups: NavGroup[] = [
@@ -59,6 +60,7 @@ function useNavGroups(role: string, isSuperAdmin: boolean): NavGroup[] {
       label: tNav('groups.marketing'),
       items: [
         { icon: Megaphone, label: tNav('items.broadcasts'), href: '/broadcasts' },
+        ...(campaignsPilot ? [{ icon: Megaphone, label: 'Disparos oficiais', href: '/disparos-oficiais' }] : []),
         { icon: Users, label: tNav('items.groups'), href: '/groups' },
         { icon: ClipboardList, label: tNav('items.contactLists'), href: '/contact-lists' },
         { icon: UserCircle, label: tNav('items.contacts'), href: '/contacts' },
@@ -109,7 +111,8 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
   const pathname = usePathname()
   const { user } = useAuthStore()
 
-  const navGroups = useNavGroups(user?.role ?? 'agent', user?.isSuperAdmin ?? false)
+  const campaignsPilot = useCampaignsPilotAccess()
+  const navGroups = useNavGroups(user?.role ?? 'agent', user?.isSuperAdmin ?? false, campaignsPilot)
 
   return (
     <aside
